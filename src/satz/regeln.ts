@@ -94,6 +94,31 @@ function verdoppelt(score: Score, o: number, u: number): boolean {
   return fa.length > 1 && fa.join() === fb.join();
 }
 
+/** Alle Stimmen sind Instrumente (Ensemble- oder Orchestersatz) */
+const istEnsemble = (score: Score) => score.voices.length > 0 && score.voices.every((v) => instrument(v.instrument));
+
+/**
+ * Stellen, an denen zwei Instrumente eine Linie streckenweise in Oktaven oder im Einklang
+ * verdoppeln: mindestens drei Töne hintereinander, beide Stimmen schlagen gemeinsam an.
+ * Liefert die Indizes der Klänge, die zu solchen Verdopplungen gehören.
+ */
+function verdopplungsStellen(ctx: Kontext, o: number, u: number): Set<number> {
+  const out = new Set<number>();
+  let lauf: number[] = [];
+  const schliessen = () => {
+    if (lauf.length >= 3) lauf.forEach((i) => out.add(i));
+    lauf = [];
+  };
+  ctx.klaenge.forEach((k, i) => {
+    if (!k.neu[o] && !k.neu[u]) return;
+    const [po, pu] = [k.toene[o], k.toene[u]];
+    if (po && pu && k.neu[o] && k.neu[u] && istOktave(po, pu)) lauf.push(i);
+    else schliessen();
+  });
+  schliessen();
+  return out;
+}
+
 const parallelen: Regel = {
   id: 'parallelen',
   titel: 'Quint- und Oktavparallelen',
@@ -101,10 +126,19 @@ const parallelen: Regel = {
   pruefe(ctx) {
     const out: Befund[] = [];
     const doppel = new Set<string>();
-    for (const [o, u] of paare(ctx.namen.length)) if (verdoppelt(ctx.score, o, u)) doppel.add(`${o}-${u}`);
+    const ensemble = istEnsemble(ctx.score);
+    const stellen = new Map<string, Set<number>>();
+    // Pauken und Schlagwerk verstärken den Bass, sie bilden keine Parallelen
+    const schlag = (k: number) => instrument(ctx.score.voices[k].instrument)?.familie === 'schlagwerk';
+    for (const [o, u] of paare(ctx.namen.length)) {
+      if (verdoppelt(ctx.score, o, u) || schlag(o) || schlag(u)) doppel.add(`${o}-${u}`);
+      else if (ensemble) stellen.set(`${o}-${u}`, verdopplungsStellen(ctx, o, u));
+    }
     for (const [a, b] of schritte(ctx)) {
       for (const [o, u] of paare(ctx.namen.length)) {
         if (doppel.has(`${o}-${u}`)) continue;
+        const st = stellen.get(`${o}-${u}`);
+        if (st && st.has(ctx.klaenge.indexOf(a)) && st.has(ctx.klaenge.indexOf(b))) continue;
         const [ao, au, bo, bu] = [a.toene[o], a.toene[u], b.toene[o], b.toene[u]];
         if (!ao || !au || !bo || !bu) continue;
         if (gleich(ao, bo) || gleich(au, bu)) continue; // eine Stimme bleibt liegen
@@ -260,9 +294,17 @@ const kreuzung: Regel = {
   pruefe(ctx) {
     const n = ctx.namen.length;
     const out: Befund[] = [];
+    // Im gemischten Orchestersatz kreuzen sich verschiedene Instrumente ständig (Fagott über Horn,
+    // Flöte unter Oboe). Dort wird nur zwischen gleichen Instrumenten geprüft, etwa 1. und 2. Violine.
+    // Im kleinen Ensemble einer Familie (Streichquartett) gilt die Regel wie im Chorsatz.
+    const v = ctx.score.voices;
+    const familien = new Set(v.map((x) => instrument(x.instrument)?.familie));
+    const orchester = familien.size > 1 || v.length >= 5;
+    const frei = (o: number) => istEnsemble(ctx.score) && orchester && v[o].instrument !== v[o + 1].instrument;
     ctx.klaenge.forEach((k, i) => {
       for (let o = 0; o < n - 1; o++) {
         const u = o + 1;
+        if (frei(o)) continue;
         const [po, pu] = [k.toene[o], k.toene[u]];
         if (po && pu && (k.neu[o] || k.neu[u]) && toMidi(pu) > toMidi(po)) {
           out.push({

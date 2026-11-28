@@ -21,6 +21,7 @@ export const STUFEN: Stufe[] = [
   { nummer: 6, titel: 'Stil und eigene Werke', abschluss: 'Eigenes mehrsätziges Stück' },
   { nummer: 7, titel: 'Jenseits der Klassik: Jazz, Pop, Film, Neue Musik', abschluss: 'Reharmonisiertes Leadsheet und ein Film-Cue mit Leitmotiv' },
   { nummer: 8, titel: 'Musikproduktion mit der DAW', abschluss: 'Ein eigener Track in FL Studio: Beat, Harmonie, Hook, Arrangement und Mix' },
+  { nummer: 9, titel: 'Fürs Orchester komponieren', abschluss: 'Ein Orchesterstück vom Klavierentwurf zur Partitur' },
 ];
 
 export const MODULE: Modul[] = [
@@ -90,4 +91,14 @@ export const MODULE: Modul[] = [
   { id: 's8-arrangement', stufe: 8, titel: 'Arrangement: vom Loop zum Song', ziel: 'Formteile, Energiekurve, Build-up und Drop, Übergänge und Automation' },
   { id: 's8-mixing', stufe: 8, titel: 'Mixing', ziel: 'Gain-Staging, EQ, Kompression, Hall und Delay, Panorama und Sidechain' },
   { id: 's8-mastering', stufe: 8, titel: 'Mastering und Export', ziel: 'Limiter, Lautheit in LUFS, Referenztracks, Stems und der fertige Export' },
+  { id: 's9-streicher', stufe: 9, titel: 'Die Streicher im Orchester', ziel: 'Fünf Stimmen, Divisi, Oktavverdopplungen, Teppich und Spieltechniken' },
+  { id: 's9-holz', stufe: 9, titel: 'Die Holzbläser im Orchester', ziel: 'Paarweise Besetzung, Nebeninstrumente, Soli und Holzbläserfarben' },
+  { id: 's9-blech', stufe: 9, titel: 'Die Blechbläser im Orchester', ziel: 'Hörner als Kitt, Trompeten und Posaunen für Glanz und Kraft, Balance' },
+  { id: 's9-schlagwerk', stufe: 9, titel: 'Pauken und Schlagwerk', ziel: 'Pauken auf Tonika und Dominante, Wirbel, Akzente und Farben des Schlagwerks' },
+  { id: 's9-harfe-tasten', stufe: 9, titel: 'Harfe, Celesta und Klavier', ziel: 'Arpeggien, Glissando und Glanz: die Zupf- und Tasteninstrumente im Orchester' },
+  { id: 's9-akkorde', stufe: 9, titel: 'Akkorde instrumentieren', ziel: 'Obertonreihe, Überlagerung, Verschränkung, Einschachtelung und kein Mulm' },
+  { id: 's9-texturen', stufe: 9, titel: 'Orchestertexturen', ziel: 'Melodie, Gegenstimme, Liegeton, Bass und Rhythmus; Frage und Antwort zwischen Gruppen' },
+  { id: 's9-tutti', stufe: 9, titel: 'Tutti, Balance und Steigerung', ziel: 'Die Melodie im Tutti tragen, Crescendo durch Hinzufügen, laut und leise instrumentieren' },
+  { id: 's9-klavierskizze', stufe: 9, titel: 'Vom Klavierentwurf zur Partitur', ziel: 'Einen Klaviersatz in Orchesterfunktionen zerlegen und klanggerecht verteilen' },
+  { id: 's9-epochen', stufe: 9, titel: 'Der Orchesterklang der Epochen', ziel: 'Von Bach und Haydn über Berlioz und Wagner bis Debussy, Strawinsky und den Film' },
 ];

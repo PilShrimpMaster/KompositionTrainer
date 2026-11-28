@@ -403,6 +403,10 @@ export const ENSEMBLES: Ensemble[] = [
   { id: 'blaeserquintett', name: 'Bläserquintett', instrumente: ['floete', 'oboe', 'klarinette', 'horn', 'fagott'] },
   { id: 'blechquartett', name: 'Blechbläserquartett', instrumente: ['trompete', 'trompete', 'horn', 'posaune'] },
   { id: 'saxsatz', name: 'Saxophonsatz', instrumente: ['altsax', 'altsax', 'tenorsax', 'baritonsax'] },
+  { id: 'streichorchester', name: 'Streichorchester', instrumente: ['violine', 'violine', 'viola', 'violoncello', 'kontrabass'] },
+  { id: 'holz-doppelt', name: 'Holzbläser paarweise', instrumente: ['floete', 'floete', 'oboe', 'oboe', 'klarinette', 'klarinette', 'fagott', 'fagott'] },
+  { id: 'orchesterblech', name: 'Orchesterblech', instrumente: ['horn', 'horn', 'trompete', 'trompete', 'posaune', 'posaune', 'posaune', 'tuba'] },
+  { id: 'kammerorchester', name: 'Kammerorchester', instrumente: ['floete', 'oboe', 'klarinette', 'fagott', 'horn', 'violine', 'viola', 'violoncello'] },
   { id: 'duo', name: 'Altsaxophon und Violoncello', instrumente: ['altsax', 'violoncello'] },
 ];
 

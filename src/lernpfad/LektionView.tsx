@@ -8,6 +8,7 @@ import type { Baustein, Lektion } from './lektion';
 import { QuizView } from './QuizView';
 import { BeatBeispiel, SynthBeispiel } from '../produktion/Beispiele';
 import { bestanden, quizErgebnis } from './quiz';
+import { OrchesterBeispiel } from '../orchester/Beispiel';
 
 interface Props {
   lektion: Lektion;
@@ -131,6 +132,8 @@ function BausteinView({ b, schon, onUebung }: { b: Baustein; schon: Set<string>;
       );
     case 'beat':
       return <BeatBeispiel titel={b.titel} beat={b.beat} />;
+    case 'orchester':
+      return <OrchesterBeispiel titel={b.titel} text={b.text} atlas={b.atlas} labor={b.labor} />;
     case 'synth':
       return <SynthBeispiel titel={b.titel} vorlage={b.vorlage} noten={b.noten} />;
     case 'aufgabe': {

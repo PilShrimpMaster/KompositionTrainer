@@ -10,8 +10,8 @@ export interface Navigation {
   oeffneProduktion: (werkzeug: 'beat' | 'synth', vorlage?: string) => void;
   /** Öffnet den Instrumentenatlas, optional bei einem Instrument */
   oeffneAtlas: (id?: string) => void;
-  /** Öffnet das Orchesterlabor */
-  oeffneLabor: () => void;
+  /** Öffnet das Orchesterlabor, optional mit einer Vorlage */
+  oeffneLabor: (vorlage?: string) => void;
 }
 
 export const NavigationContext = createContext<Navigation>({ oeffneLexikon: () => {}, schreibeAufgabe: () => {}, oeffneProduktion: () => {}, oeffneAtlas: () => {}, oeffneLabor: () => {} });

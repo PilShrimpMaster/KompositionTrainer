@@ -21,6 +21,7 @@ import { stilProfil } from '../satz/stil';
 import { MERKMALE, stilmerkmale, type MerkmalId } from '../satz/stilmerkmale';
 import { parseNotenfolge, parseTonart } from './kompakt';
 import { grundton } from '../model/tonart';
+import { orchesterKriterium } from './orchesterPruefung';
 import { dreiklangArt, intervall, INTERVALL_NAMEN } from '../uebungen/theorie';
 
 const STEPS: Step[] = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
@@ -236,6 +237,19 @@ export function pruefe(gesamt: EditorDoc, kriterien: string[], kontext: PruefKon
       case 'motiv-imitation':
       case 'motiv-verarbeitung':
         return satzKriterium(name, args, gesamt, satz());
+      case 'liegeton':
+      case 'bewegt':
+      case 'verdopplung':
+      case 'pausiert':
+      case 'spielt':
+      case 'einsatz':
+      case 'kein-mulm':
+      case 'gute-lagen':
+      case 'nur-toene':
+      case 'oben': {
+        const sc = satz();
+        return sc && gesamt.satz?.ensemble ? orchesterKriterium(name, args, gesamt.satz.stimmen, sc) : OHNE_SATZ;
+      }
       default:
         return { text: `Unbekanntes Kriterium „${k}“`, ok: false };
     }

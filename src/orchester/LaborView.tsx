@@ -4,9 +4,8 @@ import { parseAkkordsymbol } from '../jazz/akkordsymbol';
 import { instrument } from '../model/instrumente';
 import { germanNameWithOctave, spellMidi, toMidi, toToneName } from '../model/pitch';
 import type { Pitch } from '../model/types';
-import { analysiere, besetzung, BESETZUNGEN, LABOR_VORLAGEN, tonOptionen, vorlageBelegung, type Belegung } from './labor';
+import { analysiere, besetzung, BESETZUNGEN, LABOR_SPEICHER as SPEICHER, LABOR_VORLAGEN, tonOptionen, vorlageBelegung, type Belegung } from './labor';
 
-const SPEICHER = 'kt-orchesterlabor-v1';
 const SCHNELL = ['C', 'Am', 'F', 'G7', 'Dm7', 'Cmaj7', 'E', 'Bbmaj7'];
 
 interface Zustand {
