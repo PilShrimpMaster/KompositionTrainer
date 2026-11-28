@@ -8,10 +8,11 @@ import { NavigationContext, type Navigation } from './navigation';
 import { PlayerView } from './PlayerView';
 import { KiEinstellungen } from './ki/KiErklaerung';
 import { ProduzierenView, type Werkzeug } from './produktion/ProduzierenView';
+import { OrchesterView, type OrchesterWerkzeug } from './orchester/OrchesterView';
 
-type Tab = 'lernen' | 'lexikon' | 'schreiben' | 'produzieren' | 'hoeren';
-const TABS: Tab[] = ['lernen', 'lexikon', 'schreiben', 'produzieren', 'hoeren'];
-const TAB_NAMEN: Record<Tab, string> = { lernen: 'Lernen', lexikon: 'Lexikon', schreiben: 'Schreiben', produzieren: 'Produzieren', hoeren: 'Hören' };
+type Tab = 'lernen' | 'lexikon' | 'schreiben' | 'orchester' | 'produzieren' | 'hoeren';
+const TABS: Tab[] = ['lernen', 'lexikon', 'schreiben', 'orchester', 'produzieren', 'hoeren'];
+const TAB_NAMEN: Record<Tab, string> = { lernen: 'Lernen', lexikon: 'Lexikon', schreiben: 'Schreiben', orchester: 'Orchester', produzieren: 'Produzieren', hoeren: 'Hören' };
 const TAB_KEY = 'kt-tab';
 const AUFGABE_KEY = 'kt-editor-aufgabe';
 
@@ -41,6 +42,8 @@ export function App() {
   const [beatAufgabe, setBeatAufgabe] = useState<Schreibaufgabe | null>(null);
   const [werkzeug, setWerkzeug] = useState<Werkzeug>('beat');
   const [synthVorlage, setSynthVorlage] = useState<string | undefined>();
+  const [atlasId, setAtlasId] = useState<string | null>(null);
+  const [orchWerkzeug, setOrchWerkzeug] = useState<OrchesterWerkzeug>('atlas');
 
   function setAufgabe(a: Schreibaufgabe | null) {
     if (a?.beat || a?.synth) return;
@@ -89,6 +92,17 @@ export function App() {
         setTab('schreiben');
         merken('schreiben');
       },
+      oeffneAtlas: (id) => {
+        setAtlasId(id ?? null);
+        setOrchWerkzeug('atlas');
+        setTab('orchester');
+        merken('orchester');
+      },
+      oeffneLabor: () => {
+        setOrchWerkzeug('labor');
+        setTab('orchester');
+        merken('orchester');
+      },
       oeffneProduktion: (w, vorlage) => {
         setWerkzeug(w);
         if (vorlage) setSynthVorlage(vorlage);
@@ -122,6 +136,7 @@ export function App() {
           )}
           {tab === 'lexikon' && <LexikonView id={lexikonId} onOeffne={setLexikonId} />}
           {tab === 'schreiben' && <EditorView aufgabe={aufgabe} onAufgabeSchliessen={() => setAufgabe(null)} />}
+          {tab === 'orchester' && <OrchesterView werkzeug={orchWerkzeug} onWerkzeug={setOrchWerkzeug} atlasId={atlasId} onAtlasId={setAtlasId} />}
           {tab === 'produzieren' && (
             <ProduzierenView werkzeug={werkzeug} onWerkzeug={setWerkzeug} synthVorlage={synthVorlage} aufgabe={beatAufgabe} onAufgabeSchliessen={() => setBeatAufgabe(null)} />
           )}

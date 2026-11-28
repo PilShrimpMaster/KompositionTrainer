@@ -47,8 +47,27 @@ body {
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 4px;
   margin-left: auto;
+}
+
+/* Bei sechs Bereichen wird es auf dem iPad hochkant eng: Abstände verkleinern */
+@media (max-width: 1000px) {
+  .topbar {
+    padding: 10px 12px;
+  }
+  .topbar h1 {
+    font-size: 1.05rem;
+  }
+  .tabs {
+    gap: 2px;
+  }
+  .tabs button {
+    padding: 8px 9px;
+    font-size: 0.95rem;
+  }
 }
 
 .tabs button {
@@ -1916,4 +1935,449 @@ a.lexikon-link:hover {
 }
 .beat-beispiel .beat-steps > :nth-child(4n + 1):not(:first-child) {
   margin-left: 4px;
+}
+
+/* Orchester: Instrumentenatlas */
+.orchester {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 16px 32px;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.atlas-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 8px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.atlas-liste button {
+  text-align: left;
+  min-height: 36px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+.atlas-liste button:hover {
+  border-color: var(--border);
+}
+.atlas-liste button.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.atlas-gruppe {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.atlas-gruppe h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 12px 0 2px 10px;
+}
+.atlas-seite h2 {
+  margin: 0 0 4px;
+}
+.atlas-kopf .meta {
+  margin: 0;
+}
+.atlas-fakten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.atlas-fakten span {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.88rem;
+}
+.atlas-besetzung {
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+.atlas-abschnitt {
+  border-top: 1px solid var(--border);
+  padding-top: 4px;
+  margin-top: 14px;
+}
+.atlas-abschnitt h3 {
+  margin: 8px 0 6px;
+  font-size: 1.05rem;
+}
+.atlas-abschnitt ul {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+.atlas-abschnitt li {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+.atlas-register li .secondary.small,
+.atlas-register li button {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.atlas-techniken {
+  list-style: none;
+  padding-left: 0 !important;
+}
+.atlas-techniken li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.atlas-techniken li button,
+.atlas-kopf + .json-actions button,
+.atlas-register button {
+  white-space: nowrap;
+}
+.atlas-techniken li p {
+  margin: 2px 0 0;
+}
+.atlas-transposition {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.klaviatur-rahmen {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.klaviatur {
+  width: 100%;
+  min-width: 360px;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.klav-weiss {
+  fill: #fff;
+  stroke: #b9b2a3;
+  opacity: 0.35;
+}
+.klav-schwarz {
+  fill: #2b2735;
+  opacity: 0.3;
+}
+.klav-weiss.is-drin,
+.klav-schwarz.is-drin {
+  opacity: 1;
+  cursor: pointer;
+}
+.klav-weiss.is-aktiv,
+.klav-schwarz.is-aktiv {
+  fill: var(--highlight);
+}
+.klav-umfang {
+  fill: var(--accent);
+  opacity: 0.28;
+}
+.klav-lage {
+  fill: var(--accent);
+  opacity: 0.85;
+}
+.klav-register {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+.klav-register.r1 {
+  stroke-dasharray: 4 2;
+}
+.klav-register.r2 {
+  stroke-dasharray: 1 2;
+}
+.klav-register-text,
+.klav-c {
+  font-size: 9px;
+  fill: currentColor;
+}
+.klav-legende {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+.klav-legende span {
+  display: inline-block;
+  width: 22px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.klav-legende .klav-legende-umfang {
+  opacity: 0.28;
+  margin-left: 10px;
+}
+.umfang-rahmen {
+  overflow-x: auto;
+}
+.umfang-chart {
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+  display: block;
+}
+.umfang-zeile {
+  cursor: pointer;
+}
+.umfang-treffer {
+  fill: transparent;
+}
+.umfang-zeile:hover .umfang-treffer {
+  fill: var(--border);
+  opacity: 0.5;
+}
+.umfang-name,
+.umfang-achse {
+  font-size: 12px;
+  fill: currentColor;
+}
+.umfang-gitter {
+  stroke: var(--border);
+}
+.umfang-balken {
+  opacity: 0.3;
+}
+.umfang-lage {
+  opacity: 0.9;
+}
+.g-holz rect.umfang-balken,
+.g-holz rect.umfang-lage {
+  fill: #2f7d5b;
+}
+.g-blech rect.umfang-balken,
+.g-blech rect.umfang-lage {
+  fill: #c0862a;
+}
+.g-schlag rect.umfang-balken,
+.g-schlag rect.umfang-lage {
+  fill: #7a6f86;
+}
+.g-harfe rect.umfang-balken,
+.g-harfe rect.umfang-lage {
+  fill: #b44a7a;
+}
+.g-streicher rect.umfang-balken,
+.g-streicher rect.umfang-lage {
+  fill: #3d5aa8;
+}
+.atlas-tabelle {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+.atlas-tabelle th,
+.atlas-tabelle td {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+@media (max-width: 760px) {
+  .atlas {
+    grid-template-columns: 1fr;
+  }
+  .atlas-liste {
+    position: static;
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .atlas-gruppe {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .atlas-gruppe h3 {
+    width: 100%;
+  }
+}
+
+/* Orchester: Orchesterlabor */
+.labor-steuerung {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-start;
+}
+.labor-steuerung .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.labor-steuerung select,
+.labor-akkord input,
+.labor-partitur select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: #1f1b2e;
+  font: inherit;
+}
+.labor-akkord-zeile {
+  display: flex;
+  gap: 6px;
+}
+.labor-akkord input {
+  width: 120px;
+}
+.labor-akkord input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.labor-schnell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.labor-schnell button.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.labor-vorlage-text {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+  margin: 12px 0;
+}
+.labor-raster {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 12px;
+}
+.labor-partitur h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 12px 0 4px;
+}
+.labor-zeile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+}
+.labor-label {
+  width: 88px;
+  flex: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.labor-zeile:not(.is-gesetzt) .labor-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+.labor-partitur select {
+  min-height: 34px;
+  padding: 3px 8px;
+  min-width: 110px;
+}
+.labor-rand {
+  font-size: 0.78rem;
+  color: var(--highlight);
+}
+.labor-auswertung {
+  position: sticky;
+  top: 8px;
+}
+.labor-bild {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.klangsaeule {
+  width: 150px;
+  height: auto;
+  flex: none;
+}
+.saeule-punkt.g-holz {
+  fill: #2f7d5b;
+}
+.saeule-punkt.g-blech {
+  fill: #c0862a;
+}
+.saeule-punkt.g-schlag {
+  fill: #7a6f86;
+}
+.saeule-punkt.g-harfe {
+  fill: #b44a7a;
+}
+.saeule-punkt.g-streicher {
+  fill: #3d5aa8;
+}
+.labor-gewichte {
+  flex: 1 1 200px;
+}
+.labor-gewichte h3 {
+  margin: 4px 0 8px;
+  font-size: 1rem;
+}
+.labor-gewicht {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.labor-balken {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--border);
+  overflow: hidden;
+}
+.labor-balken span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.labor-hinweise {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+.labor-hinweise li {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.labor-hinweise li.is-warnung {
+  border-color: var(--highlight);
+}
+.labor-hinweise li.is-ok {
+  border-color: #2f7d5b;
+}
+@media (max-width: 760px) {
+  .labor-raster {
+    grid-template-columns: 1fr;
+  }
+  .labor-auswertung {
+    position: static;
+  }
 }

@@ -6,7 +6,7 @@ import type { Clef, KeySignature, Pitch, Score } from './types';
  * Transponierende Instrumente notiert man höher, als sie klingen: Das Altsaxophon in Es
  * klingt eine große Sexte tiefer als notiert.
  */
-export type Familie = 'streicher' | 'holz' | 'blech' | 'saxophon' | 'tasten';
+export type Familie = 'streicher' | 'holz' | 'blech' | 'saxophon' | 'tasten' | 'schlagwerk' | 'harfe';
 
 export interface Instrument {
   id: string;
@@ -242,11 +242,151 @@ export const INSTRUMENTE: Instrument[] = [
     schluessel: 'treble',
     register: 'Das Fundament im Saxophonsatz der Big Band: unten knurrend und kräftig, in der Mitte überraschend warm.',
   },
+  {
+    id: 'piccolo',
+    kurz: 'Picc.',
+    familie: 'holz',
+    klang: 'piccolo',
+    sound: 'wind.flutes.flute.piccolo',
+    name: 'Piccoloflöte',
+    stimmung: '',
+    transposition: { stufen: -7, halbtoene: -12, name: 'eine Oktave höher' },
+    umfang: [74, 108],
+    lage: [79, 103],
+    schluessel: 'treble',
+    register: 'Klingt eine Oktave höher als notiert. Unten schwach und kaum hörbar, in der Mitte hell und pfeifend, ganz oben schneidend und durch das ganze Tutti hörbar.',
+  },
+  {
+    id: 'englischhorn',
+    kurz: 'Eh.',
+    familie: 'holz',
+    klang: 'oboe',
+    sound: 'wind.reed.english-horn',
+    name: 'Englischhorn',
+    stimmung: 'in F',
+    transposition: { stufen: 4, halbtoene: 7, name: 'eine Quinte tiefer' },
+    umfang: [52, 81],
+    lage: [55, 74],
+    schluessel: 'treble',
+    register: 'Die Altoboe mit birnenförmigem Schallstück: dunkler, wehmütiger und weicher als die Oboe. Ideal für langsame, einsame Melodien.',
+  },
+  {
+    id: 'bassklarinette',
+    kurz: 'Bkl.',
+    familie: 'holz',
+    klang: 'klarinette',
+    sound: 'wind.reed.clarinet.bass',
+    name: 'Bassklarinette',
+    stimmung: 'in B',
+    transposition: { stufen: 8, halbtoene: 14, name: 'eine große None tiefer' },
+    umfang: [34, 72],
+    lage: [38, 65],
+    schluessel: 'treble',
+    register: 'Unten samtig, dunkel und geheimnisvoll, im Piano fast unhörbar leise möglich; ein weicher Bass für Holz und Streicher.',
+  },
+  {
+    id: 'kontrafagott',
+    kurz: 'Kfg.',
+    familie: 'holz',
+    klang: 'fagott',
+    sound: 'wind.reed.contrabassoon',
+    name: 'Kontrafagott',
+    stimmung: '',
+    transposition: { stufen: 7, halbtoene: 12, name: 'eine Oktave tiefer' },
+    umfang: [22, 53],
+    lage: [24, 48],
+    schluessel: 'bass',
+    register: 'Klingt eine Oktave tiefer als notiert, der tiefste Holzbläser. Gibt dem Bass Gewicht und Schnarren; schnelle Läufe klingen schwerfällig.',
+  },
+  {
+    id: 'pauken',
+    kurz: 'Pk.',
+    familie: 'schlagwerk',
+    klang: 'pauken',
+    sound: 'drum.timpani',
+    name: 'Pauken',
+    stimmung: '',
+    transposition: { stufen: 0, halbtoene: 0, name: 'wie notiert' },
+    umfang: [38, 57],
+    lage: [41, 53],
+    schluessel: 'bass',
+    register: 'Meist zwei bis vier Kessel, jeder auf einen Ton gestimmt (klassisch Grundton und Quinte). Kräftige Akzente, Wirbel für Spannung und Crescendo, im Piano ein dunkles Grollen.',
+  },
+  {
+    id: 'glockenspiel',
+    kurz: 'Glsp.',
+    familie: 'schlagwerk',
+    klang: 'glockenspiel',
+    sound: 'pitched-percussion.glockenspiel',
+    name: 'Glockenspiel',
+    stimmung: '',
+    transposition: { stufen: -14, halbtoene: -24, name: 'zwei Oktaven höher' },
+    umfang: [79, 108],
+    lage: [79, 108],
+    schluessel: 'treble',
+    register: 'Metallplatten, mit Schlägeln angeschlagen; klingt zwei Oktaven höher als notiert. Glitzernd und hell, färbt eine Melodie der Flöte oder Violine im Einklang.',
+  },
+  {
+    id: 'xylophon',
+    kurz: 'Xyl.',
+    familie: 'schlagwerk',
+    klang: 'xylophon',
+    sound: 'pitched-percussion.xylophone',
+    name: 'Xylophon',
+    stimmung: '',
+    transposition: { stufen: -7, halbtoene: -12, name: 'eine Oktave höher' },
+    umfang: [65, 108],
+    lage: [72, 103],
+    schluessel: 'treble',
+    register: 'Holzplatten, trocken und kurz, klingt eine Oktave höher als notiert. Für schnelle, spitze und humorvolle Figuren (Saint-Saëns, „Totentanz“).',
+  },
+  {
+    id: 'roehrenglocken',
+    kurz: 'Rgl.',
+    familie: 'schlagwerk',
+    klang: 'roehrenglocken',
+    sound: 'pitched-percussion.tubular-bells',
+    name: 'Röhrenglocken',
+    stimmung: '',
+    transposition: { stufen: 0, halbtoene: 0, name: 'wie notiert' },
+    umfang: [60, 77],
+    lage: [60, 77],
+    schluessel: 'treble',
+    register: 'Metallröhren, die wie Kirchenglocken klingen und lange nachhallen. Sparsam einsetzen: einzelne feierliche oder unheimliche Schläge.',
+  },
+  {
+    id: 'harfe',
+    kurz: 'Hf.',
+    familie: 'harfe',
+    klang: 'harfe',
+    sound: 'pluck.harp',
+    name: 'Harfe',
+    stimmung: '',
+    transposition: { stufen: 0, halbtoene: 0, name: 'wie notiert' },
+    umfang: [23, 104],
+    lage: [36, 91],
+    schluessel: 'treble',
+    register: 'Sieben Saiten je Oktave, über Pedale in jeder Tonart gestimmt. Unten dunkel und nachklingend, in der Mitte rund, oben kurz und glockig. Arpeggien, Glissandi und Flageoletts sind typisch; chromatische Linien sind schwer.',
+  },
+  {
+    id: 'celesta',
+    kurz: 'Cel.',
+    familie: 'tasten',
+    klang: 'glockenspiel',
+    sound: 'keyboard.celesta',
+    name: 'Celesta',
+    stimmung: '',
+    transposition: { stufen: -7, halbtoene: -12, name: 'eine Oktave höher' },
+    umfang: [72, 108],
+    lage: [72, 103],
+    schluessel: 'treble',
+    register: 'Ein Tasteninstrument mit Metallplatten, zarter als das Glockenspiel und eine Oktave höher als notiert; Tschaikowskys „Tanz der Zuckerfee“ machte sie berühmt.',
+  },
 ];
 export const instrument = (id: string | undefined) => (id ? INSTRUMENTE.find((i) => i.id === id) : undefined);
 
-/** Partitur-Reihenfolge: Holz, Blech, Saxophone, Tasten, Streicher; innerhalb von oben nach unten */
-const REIHENFOLGE = ['floete', 'oboe', 'klarinette', 'fagott', 'horn', 'trompete', 'posaune', 'tuba', 'altsax', 'tenorsax', 'baritonsax', 'violine', 'viola', 'violoncello', 'kontrabass'];
+/** Partitur-Reihenfolge: Holz (mit Saxophonen), Blech, Pauken und Schlagwerk, Harfe und Celesta, Streicher; innerhalb von oben nach unten */
+const REIHENFOLGE = ['piccolo', 'floete', 'oboe', 'englischhorn', 'klarinette', 'bassklarinette', 'fagott', 'kontrafagott', 'altsax', 'tenorsax', 'baritonsax', 'horn', 'trompete', 'posaune', 'tuba', 'pauken', 'glockenspiel', 'xylophon', 'roehrenglocken', 'harfe', 'celesta', 'violine', 'viola', 'violoncello', 'kontrabass'];
 export const partiturRang = (id: string) => REIHENFOLGE.indexOf(id);
 
 export interface Ensemble {
@@ -351,6 +491,7 @@ export function anzeigeTransposition(id: string | undefined, transponiert: boole
 export const MIDI_PROGRAMM: Record<string, number> = {
   violine: 41, viola: 42, violoncello: 43, kontrabass: 44, floete: 74, oboe: 69, klarinette: 72, fagott: 71,
   horn: 61, trompete: 57, posaune: 58, tuba: 59, altsax: 66, tenorsax: 67, baritonsax: 68,
+  piccolo: 73, englischhorn: 70, bassklarinette: 72, kontrafagott: 71, pauken: 48, glockenspiel: 10, xylophon: 14, roehrenglocken: 15, harfe: 47, celesta: 9,
 };
 
 /** Transposition für MusicXML: klingend = notiert + diatonic/chromatic + Oktaven */
@@ -362,6 +503,16 @@ export function musicXmlTransposition(i: Instrument): { diatonic: number; chroma
 }
 
 const NAMEN_ERKENNUNG: [RegExp, string][] = [
+  [/piccolo|^picc?\.?$/i, 'piccolo'],
+  [/englisch.?horn|english horn|cor anglais|^e\.? ?h(n|r)?\.?$/i, 'englischhorn'],
+  [/bass.?klarinette|bass clarinet|^b\.? ?cl\.?$|^bkl\.?$/i, 'bassklarinette'],
+  [/kontrafagott|contrabassoon|contra.?bassoon|^cbsn\.?$|^kfg\.?$/i, 'kontrafagott'],
+  [/pauke|timpani|^timp\.?$|^pk\.?$/i, 'pauken'],
+  [/glockenspiel|^glsp\.?$|^glock\.?$/i, 'glockenspiel'],
+  [/xylophon|xylophone|^xyl\.?$/i, 'xylophon'],
+  [/röhrenglocken|tubular bells|chimes/i, 'roehrenglocken'],
+  [/harfe|harp|^hp\.?$|^hf\.?$/i, 'harfe'],
+  [/celesta|^cel\.?$/i, 'celesta'],
   [/bariton.*sax|bari(tone)? sax/i, 'baritonsax'],
   [/tenor.*sax/i, 'tenorsax'],
   [/alt.*sax|alto sax/i, 'altsax'],

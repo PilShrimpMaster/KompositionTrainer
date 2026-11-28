@@ -4,7 +4,15 @@ Eine Web-App (PWA), mit der man auf dem iPad und am Desktop das Komponieren klas
 
 **App öffnen:** https://pilshrimpmaster.github.io/KompositionTrainer/
 
-## Stand: M8 Musikproduktion mit der DAW
+## Stand: M9 Fürs Orchester komponieren
+
+**Tab „Orchester“: Instrumentenatlas.** Eine Seite für jedes Instrument des großen Orchesters, von der Piccoloflöte bis zum Kontrabass, mit Pauken, Schlagwerk, Harfe und Celesta: der Umfang auf einer Klaviatur zum Antippen und Anhören, die Register mit Hörproben, Transposition, Spieltechniken zum Anhören (Pizzicato, Tremolo, Spiccato, Dämpfer, gestopftes Horn, Paukenwirbel …), Schreibtipps, die Rolle im Orchester und Hörtipps. Eine Übersicht zeigt alle Umfänge in Partiturreihenfolge und wie die Besetzung von der Klassik bis zur Spätromantik wächst.
+
+**Orchesterlabor.** Einen Akkord (als Akkordsymbol) auf das klassische oder das große romantische Orchester verteilen, anhören, von unten aufbauen lassen und beurteilen: Umfang und Randlagen, Abstände nach der Obertonreihe (Mulm in der Tiefe, Löcher in der Mitte), Vollständigkeit, Bass und Umkehrung, Gewicht je Akkordton und Mischklänge. Vorlagen zeigen Überlagerung, Verschränkung und Einschachtelung der Holzbläser, einen Blechbläserchoral, Streicher divisi, Hörner als Kitt, einen Tutti-Schlussakkord und ein Fehlerbeispiel.
+
+**Neue Instrumente** im Editor und in MusicXML: Piccoloflöte, Englischhorn, Bassklarinette, Kontrafagott, Pauken, Glockenspiel, Xylophon, Röhrenglocken, Harfe und Celesta. Neue Klänge aus VSCO 2 CE (CC0), dazu Spieltechniken und ungestimmtes Schlagwerk.
+
+## M8 Musikproduktion mit der DAW
 
 **Produzieren-Tab:** Ein neuer Bereich zwischen „Schreiben“ und „Hören“ zeigt, wie eine DAW wie FL Studio arbeitet. Der **Beat-Baukasten** ist ein Step-Sequencer wie das Channel Rack: acht Drum-Spuren, 16 Schritte, drei Anschlagstärken (Ghost Notes), Swing, Mischpult mit Mute, Solo, Lautstärke, Panorama und Hall-Send, Genre-Vorlagen (House, Techno, Hip-Hop, Trap, Rock, Reggaeton, Drum and Bass, Funk) und Export als MIDI-Datei (Schlagzeug auf Kanal 10). Das **Synth-Labor** erklärt subtraktive Synthese: zwei Oszillatoren mit Verstimmung, Filter, ADSR-Hüllkurve, LFO und Hall, mit Oszilloskop, Spektrum, Bildschirmklaviatur, Computertastatur und MIDI-Keyboard.
 

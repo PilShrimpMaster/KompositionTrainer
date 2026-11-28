@@ -12,4 +12,23 @@ export const KLANG_SAMPLES: Record<string, string[]> = {
   trompete: ['F3', 'A3', 'C4', 'D#4', 'G4', 'A#4', 'D5', 'F5', 'A5', 'C6'],
   posaune: ['A#1', 'C#2', 'D#2', 'F2', 'A#2', 'D3', 'F3', 'C4', 'D#4', 'F4'],
   tuba: ['A#1', 'D#2', 'F2', 'A#2', 'D3', 'F3'],
+  piccolo: ['G5', 'C6', 'G6', 'C7', 'G7'],
+  harfe: ['E1', 'B1', 'D2', 'A2', 'E3', 'G3', 'D4', 'A4', 'E5', 'G5', 'D6', 'A6', 'B6', 'F7'],
+  pauken: ['F#2', 'A#2', 'C#3', 'E3', 'F#3'],
+  glockenspiel: ['G5', 'C6', 'G6', 'C7', 'G7', 'C8'],
+  xylophon: ['G4', 'C5', 'G5', 'C6', 'G6', 'C7', 'G7', 'C8'],
+  roehrenglocken: ['C4', 'G4', 'C5', 'F5'],
+  // Spieltechniken (für den Instrumentenatlas und Lektionen)
+  'violine-pizz': ['G3', 'B3', 'F#4', 'C5', 'G5', 'D6'],
+  'violine-trem': ['G3', 'B3', 'F#4', 'C5', 'G5', 'D6'],
+  'violine-spic': ['G3', 'B3', 'F#4', 'C5', 'G5', 'D6'],
+  'violoncello-pizz': ['C2', 'G2', 'F3', 'C4', 'B4', 'F5'],
+  'violoncello-trem': ['C2', 'B2', 'F3', 'C4', 'G4', 'F5'],
+  'horn-gestopft': ['A#2', 'F3', 'C4', 'G#4', 'A#4', 'F5'],
+  'trompete-daempfer': ['A#3', 'C4', 'G4', 'A#4', 'F5', 'A5'],
+  'pauken-wirbel': ['F#2', 'A#2', 'C#3', 'E3', 'F#3'],
 };
+
+/** Ungestimmtes Schlagwerk: je ein Klang (Datei in samples/instrumente/schlagwerk) */
+export const SCHLAGWERK_KLAENGE = ['grosse-trommel', 'kleine-trommel', 'kleine-trommel-wirbel', 'becken', 'becken-wirbel', 'triangel', 'tamtam', 'tamburin'] as const;
+export type SchlagwerkKlang = (typeof SCHLAGWERK_KLAENGE)[number];
