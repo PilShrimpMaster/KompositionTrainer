@@ -2381,3 +2381,16 @@ a.lexikon-link:hover {
     position: static;
   }
 }
+
+/* Orchester-Verweis in Lektionen */
+.orchester-beispiel-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0.4rem 0;
+}
+.orchester-beispiel-instrument {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}

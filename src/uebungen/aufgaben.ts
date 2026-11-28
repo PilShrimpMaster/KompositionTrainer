@@ -4,7 +4,7 @@ import { modusAufgabe } from './modal';
 import { analyseAufgabe } from './analyse';
 import { begleitmusterAufgabe, formAufgabe } from './form';
 import { transpositionAufgabe } from './instrumente';
-import { altschluesselAufgabe, instrumentHoerenAufgabe, lageAufgabe } from './orchester';
+import { altschluesselAufgabe, instrumentHoerenAufgabe, lageAufgabe, partiturOrdnungAufgabe, spieltechnikAufgabe } from './orchester';
 import { alteriertAufgabe, epocheAufgabe } from './stile';
 import { eqAufgabe, grooveAufgabe, tempoAufgabe, wellenformAufgabe } from './produktion';
 import type { Beat } from '../produktion/beat';
@@ -32,7 +32,7 @@ export interface Aufgabe {
   /** Notenbild (optional) */
   noten?: { clef: Clef; key?: KeySignature; groups: Pitch[][] };
   /** Klang (optional): Töne nacheinander oder gleichzeitig; `folge` spielt mehrere Akkorde nacheinander */
-  klang?: { art: 'nacheinander' | 'zusammen'; toene: Pitch[]; folge?: Pitch[][]; instrument?: string };
+  klang?: { art: 'nacheinander' | 'zusammen'; toene: Pitch[]; folge?: Pitch[][]; instrument?: string; /** eigener Klang (Sample-Ordner), z. B. für eine Spieltechnik */ klang?: string };
   /** Mehrstimmiges Notenbild (z. B. zwei Akkorde im Chorsatz) */
   satz?: Score;
   /** Antwortmöglichkeiten; leer bei Diktaten */
@@ -75,6 +75,8 @@ export type UebungTyp =
   | 'altschluessel-lesen'
   | 'instrument-hoeren'
   | 'lage-einschaetzen'
+  | 'spieltechnik-hoeren'
+  | 'partitur-ordnung'
   | 'alteriert-bestimmen'
   | 'epoche-erkennen'
   | 'akkordsymbol-lesen'
@@ -132,6 +134,8 @@ export const UEBUNGEN: UebungInfo[] = [
   { typ: 'tempo-schaetzen', titel: 'Tempo schätzen', modul: 's8-beats', hoeren: true },
   { typ: 'wellenform-hoeren', titel: 'Wellenformen hören', modul: 's8-sounddesign', hoeren: true },
   { typ: 'eq-hoeren', titel: 'Frequenzbereiche hören', modul: 's8-mixing', hoeren: true },
+  { typ: 'spieltechnik-hoeren', titel: 'Spieltechniken hören', modul: 's9-streicher', hoeren: true },
+  { typ: 'partitur-ordnung', titel: 'Partiturordnung', modul: 's9-holz', hoeren: false },
 ];
 
 /** Schwierigkeit 1–3, abhängig von der Sicherheit im Modul */
@@ -465,6 +469,10 @@ export function erzeugeAufgabe(typ: UebungTyp, stufe: Stufe, rng: Rng = Math.ran
       return instrumentHoerenAufgabe(rng, stufe);
     case 'lage-einschaetzen':
       return lageAufgabe(rng, stufe);
+    case 'spieltechnik-hoeren':
+      return spieltechnikAufgabe(rng, stufe);
+    case 'partitur-ordnung':
+      return partiturOrdnungAufgabe(rng, stufe);
     case 'alteriert-bestimmen':
       return alteriertAufgabe(rng, stufe);
     case 'epoche-erkennen':

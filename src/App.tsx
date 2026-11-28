@@ -9,6 +9,7 @@ import { PlayerView } from './PlayerView';
 import { KiEinstellungen } from './ki/KiErklaerung';
 import { ProduzierenView, type Werkzeug } from './produktion/ProduzierenView';
 import { OrchesterView, type OrchesterWerkzeug } from './orchester/OrchesterView';
+import { laborVorlageMerken } from './orchester/labor';
 
 type Tab = 'lernen' | 'lexikon' | 'schreiben' | 'orchester' | 'produzieren' | 'hoeren';
 const TABS: Tab[] = ['lernen', 'lexikon', 'schreiben', 'orchester', 'produzieren', 'hoeren'];
@@ -98,7 +99,8 @@ export function App() {
         setTab('orchester');
         merken('orchester');
       },
-      oeffneLabor: () => {
+      oeffneLabor: (vorlage) => {
+        if (vorlage) laborVorlageMerken(vorlage);
         setOrchWerkzeug('labor');
         setTab('orchester');
         merken('orchester');

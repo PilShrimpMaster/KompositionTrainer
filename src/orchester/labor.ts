@@ -309,3 +309,18 @@ export function vorlageBelegung(v: LaborVorlage): { besetzung: Besetzung; akkord
   });
   return { besetzung: b, akkord, belegung };
 }
+
+/** Speicherort des Orchesterlabors im Browser */
+export const LABOR_SPEICHER = 'kt-orchesterlabor-v1';
+
+/** Stellt das Labor auf eine Vorlage ein, bevor es geöffnet wird (z. B. aus einer Lektion) */
+export function laborVorlageMerken(id: string) {
+  const v = LABOR_VORLAGEN.find((x) => x.id === id);
+  if (!v) return;
+  const r = vorlageBelegung(v);
+  try {
+    localStorage.setItem(LABOR_SPEICHER, JSON.stringify({ besetzung: r.besetzung.id, akkord: v.akkord, toene: r.belegung.map((p) => (p ? toMidi(p) : null)), vorlage: v.id }));
+  } catch {
+    /* ignorieren */
+  }
+}

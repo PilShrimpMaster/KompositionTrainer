@@ -132,7 +132,7 @@ export function UebungView({ typ, folge, titel, onEnde, zurueck = 'Lernpfad' }: 
       return;
     }
     if (a.klang.art === 'zusammen') await playChord(namen);
-    else await playSequence(namen, a.typ === 'melodiediktat' ? 0.6 : 0.8, instrument(a.klang.instrument)?.klang);
+    else await playSequence(namen, a.typ === 'melodiediktat' ? 0.6 : 0.8, a.klang.klang ?? instrument(a.klang.instrument)?.klang);
   }
 
   async function beantworten(wahl: string) {

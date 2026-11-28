@@ -1,4 +1,4 @@
-import { instrument, lageText, umfangText, type Instrument } from '../model/instrumente';
+import { instrument, lageText, partiturRang, umfangText, type Instrument } from '../model/instrumente';
 import { diatonicIndex, fromDiatonic, germanName, germanNameWithOctave, spellMidi, toMidi } from '../model/pitch';
 import type { Clef, Pitch, Step } from '../model/types';
 import type { Aufgabe, Stufe } from './aufgaben';
@@ -125,5 +125,84 @@ export function lageAufgabe(rng: Rng, stufe: Stufe): Aufgabe {
     loesung,
     erklaerung: `${germanNameWithOctave(ton)} ${loesung === LAGE_ANTWORTEN[0] ? 'liegt in der guten Lage' : loesung === LAGE_ANTWORTEN[1] ? 'ist spielbar, liegt aber außerhalb der guten Lage' : 'liegt außerhalb des Umfangs'}. ${i.name}: Umfang klingend ${umfangText(i)}, gute Lage ${lageText(i)}.`,
     begriff: begriffFuer(i),
+  };
+}
+
+interface TechnikProbe {
+  instrument: string;
+  klang: string;
+  antwort: string;
+  text: string;
+}
+
+const STREICH_ANTWORTEN = ['Arco (gestrichen)', 'Pizzicato', 'Tremolo', 'Spiccato'];
+const BLECH_ANTWORTEN = ['Offen', 'Gestopft', 'Mit Dämpfer'];
+
+const TECHNIKEN: Record<Stufe, TechnikProbe[]> = {
+  1: [
+    { instrument: 'violine', klang: 'violine', antwort: 'Arco (gestrichen)', text: 'Der Bogen streicht die Saite: ein singender, gehaltener Ton.' },
+    { instrument: 'violine', klang: 'violine-pizz', antwort: 'Pizzicato', text: 'Gezupft: ein kurzer, trockener Ton ohne Nachklang des Bogens.' },
+    { instrument: 'violine', klang: 'violine-trem', antwort: 'Tremolo', text: 'Der Bogen wechselt sehr schnell hin und her: ein flirrendes, unruhiges Rauschen.' },
+  ],
+  2: [],
+  3: [],
+};
+TECHNIKEN[2] = [
+  ...TECHNIKEN[1],
+  { instrument: 'violine', klang: 'violine-spic', antwort: 'Spiccato', text: 'Der Bogen springt von der Saite: kurze, federnde Töne.' },
+  { instrument: 'violoncello', klang: 'violoncello', antwort: 'Arco (gestrichen)', text: 'Das Violoncello gestrichen: warm und singend.' },
+  { instrument: 'violoncello', klang: 'violoncello-pizz', antwort: 'Pizzicato', text: 'Das Cello gezupft: ein runder Bass wie beim Kontrabass im Jazz.' },
+  { instrument: 'violoncello', klang: 'violoncello-trem', antwort: 'Tremolo', text: 'Tremolo im Cello: dunkel und bedrohlich.' },
+];
+TECHNIKEN[3] = [
+  ...TECHNIKEN[2],
+  { instrument: 'horn', klang: 'horn', antwort: 'Offen', text: 'Das Horn offen: rund und warm.' },
+  { instrument: 'horn', klang: 'horn-gestopft', antwort: 'Gestopft', text: 'Die Hand verschließt den Schalltrichter fast ganz: ein gepresster, näselnder Ton (notiert mit +).' },
+  { instrument: 'trompete', klang: 'trompete', antwort: 'Offen', text: 'Die Trompete offen: hell und strahlend.' },
+  { instrument: 'trompete', klang: 'trompete-daempfer', antwort: 'Mit Dämpfer', text: 'Mit Dämpfer (con sordino): dünn, fern und spitz.' },
+];
+
+/** Spieltechnik am Klang erkennen: Arco, Pizzicato, Tremolo, Spiccato; im Blech offen, gestopft, gedämpft */
+export function spieltechnikAufgabe(rng: Rng, stufe: Stufe): Aufgabe {
+  const p = pick(rng, TECHNIKEN[stufe]);
+  const i = instrument(p.instrument)!;
+  const streicher = i.familie === 'streicher';
+  const grund = int(rng, i.lage[0] + 2, Math.max(i.lage[0] + 2, i.lage[1] - 14));
+  const toene = [0, 4, 7, 12, 7, 4, 0].map((d) => spellMidi(grund + d, 0));
+  const antworten = streicher ? STREICH_ANTWORTEN.filter((a) => stufe > 1 || a !== 'Spiccato') : BLECH_ANTWORTEN;
+  return {
+    typ: 'spieltechnik-hoeren',
+    frage: `${i.name}: Welche Spieltechnik hörst du?`,
+    klang: { art: 'nacheinander', toene, instrument: i.id, klang: p.klang },
+    optionen: [...antworten],
+    loesung: p.antwort,
+    erklaerung: `${p.antwort}. ${p.text}`,
+    begriff: streicher ? 'streicher-spieltechniken' : 'spieltechniken-blech',
+  };
+}
+
+const ORDNUNG_POOL: Record<Stufe, string[]> = {
+  1: ['floete', 'oboe', 'klarinette', 'fagott', 'horn', 'trompete', 'posaune', 'tuba', 'pauken', 'violine', 'viola', 'violoncello', 'kontrabass'],
+  2: ['floete', 'oboe', 'klarinette', 'fagott', 'horn', 'trompete', 'posaune', 'tuba', 'pauken', 'harfe', 'violine', 'viola', 'violoncello', 'kontrabass'],
+  3: ['piccolo', 'floete', 'oboe', 'englischhorn', 'klarinette', 'bassklarinette', 'fagott', 'kontrafagott', 'horn', 'trompete', 'posaune', 'tuba', 'pauken', 'glockenspiel', 'xylophon', 'harfe', 'celesta', 'violine', 'viola', 'violoncello', 'kontrabass'],
+};
+
+/** Partiturordnung: Welches von vier Instrumenten steht in der Partitur am weitesten oben? */
+export function partiturOrdnungAufgabe(rng: Rng, stufe: Stufe): Aufgabe {
+  const pool = ORDNUNG_POOL[stufe];
+  // Auf Stufe 1 aus verschiedenen Familien, danach auch aus derselben Familie
+  let ids: string[];
+  do ids = shuffle(rng, pool).slice(0, 4);
+  while (stufe === 1 && new Set(ids.map((id) => instrument(id)!.familie)).size < 3);
+  const unten = rng() < 0.3;
+  const sortiert = ids.slice().sort((a, b) => partiturRang(a) - partiturRang(b));
+  const loesung = instrument(unten ? sortiert[3] : sortiert[0])!.name;
+  return {
+    typ: 'partitur-ordnung',
+    frage: `Welches Instrument steht in der Partitur ganz ${unten ? 'unten' : 'oben'}?`,
+    optionen: ids.map((id) => instrument(id)!.name),
+    loesung,
+    erklaerung: `Von oben nach unten: ${sortiert.map((id) => instrument(id)!.name).join(', ')}. Die Partitur ordnet Holz, Blech, Pauken und Schlagwerk, Harfe und Tasten, Streicher; innerhalb jeder Gruppe steht das höchste Instrument oben.`,
+    begriff: 'partitur',
   };
 }

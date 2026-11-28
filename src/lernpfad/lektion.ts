@@ -10,6 +10,8 @@ import type { UebungTyp } from '../uebungen/aufgaben';
 import { parseQuiz, type QuizFrage } from './quiz';
 import { parseBeat, type Beat } from '../produktion/beat';
 import { SYNTH_VORLAGEN } from '../produktion/synthVorlagen';
+import { atlasEintrag } from '../orchester/atlas';
+import { LABOR_VORLAGEN } from '../orchester/labor';
 import { parseNotenbeispiel, parseNotenfolge, parseSchluessel, parseTakt, parseTonart } from './kompakt';
 
 /** Eine Schreibaufgabe, die im Editor bearbeitet und geprüft wird */
@@ -108,7 +110,9 @@ export type Baustein =
   /** Beat im Step-Sequencer zum Anhören, optional mit Erklärung des Genres */
   | { art: 'beat'; titel: string; beat: Beat }
   /** Klang aus dem Synth-Labor: Vorlage anhören und im Labor öffnen */
-  | { art: 'synth'; titel: string; vorlage: string; noten: string[] };
+  | { art: 'synth'; titel: string; vorlage: string; noten: string[] }
+  /** Verweis ins Orchester: Instrumente im Atlas anhören, eine Vorlage im Orchesterlabor öffnen */
+  | { art: 'orchester'; titel?: string; text?: string; atlas: string[]; labor?: string };
 
 export interface Schritt {
   titel: string;
@@ -124,7 +128,7 @@ export interface Lektion {
   quiz: QuizFrage[];
 }
 
-const FENCE = /```(noten|satz|akkorde|uebungen|aufgabe|zweistimmig|ensemble|beat|synth)[^\n]*\n([\s\S]*?)```/g;
+const FENCE = /```(noten|satz|akkorde|uebungen|aufgabe|zweistimmig|ensemble|beat|synth|orchester)[^\n]*\n([\s\S]*?)```/g;
 
 function bausteine(text: string, ort: string, aufgabeNr: { n: number }, modul: string): Baustein[] {
   const out: Baustein[] = [];
@@ -189,6 +193,15 @@ function bausteine(text: string, ort: string, aufgabeNr: { n: number }, modul: s
           const f = leseFelder(inhalt);
           if (!f.vorlage || !SYNTH_VORLAGEN.some((v) => v.name === f.vorlage)) throw new Error(`Unbekannte Synth-Vorlage „${f.vorlage}“`);
           out.push({ art: 'synth', titel: f.titel ?? f.vorlage, vorlage: f.vorlage, noten: (f.noten ?? 'C3 E3 G3 C4').split(/\s+/).filter(Boolean) });
+          break;
+        }
+        case 'orchester': {
+          const f = leseFelder(inhalt);
+          const atlas = (f.atlas ?? '').split(/[\s,]+/).filter(Boolean);
+          const fremd = atlas.find((id) => !atlasEintrag(id));
+          if (fremd) throw new Error(`Unbekanntes Instrument im Atlas „${fremd}“`);
+          if (f.labor && !LABOR_VORLAGEN.some((v) => v.id === f.labor)) throw new Error(`Unbekannte Labor-Vorlage „${f.labor}“`);
+          out.push({ art: 'orchester', titel: f.titel, text: f.text, atlas, labor: f.labor });
           break;
         }
         case 'uebungen':
