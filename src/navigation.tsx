@@ -8,9 +8,13 @@ export interface Navigation {
   schreibeAufgabe: (a: Schreibaufgabe) => void;
   /** Öffnet ein Produktionswerkzeug (Beat-Baukasten oder Synth-Labor), optional mit einer Synth-Vorlage */
   oeffneProduktion: (werkzeug: 'beat' | 'synth', vorlage?: string) => void;
+  /** Öffnet den Instrumentenatlas, optional bei einem Instrument */
+  oeffneAtlas: (id?: string) => void;
+  /** Öffnet das Orchesterlabor */
+  oeffneLabor: () => void;
 }
 
-export const NavigationContext = createContext<Navigation>({ oeffneLexikon: () => {}, schreibeAufgabe: () => {}, oeffneProduktion: () => {} });
+export const NavigationContext = createContext<Navigation>({ oeffneLexikon: () => {}, schreibeAufgabe: () => {}, oeffneProduktion: () => {}, oeffneAtlas: () => {}, oeffneLabor: () => {} });
 
 export function useNavigation() {
   return useContext(NavigationContext);

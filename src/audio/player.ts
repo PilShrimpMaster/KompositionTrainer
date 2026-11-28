@@ -1,7 +1,7 @@
 import * as Tone from 'tone';
 import type { Score } from '../model/types';
 import { buildSchedule } from './schedule';
-import { KLANG_SAMPLES } from './klangSamples';
+import { KLANG_SAMPLES, type SchlagwerkKlang } from './klangSamples';
 
 /** Salamander Grand Piano, jede kleine Terz ein Sample; Tone.js transponiert dazwischen. */
 const SAMPLE_NOTES = ['C', 'Ds', 'Fs', 'A'];
@@ -48,6 +48,17 @@ export async function initAudio(): Promise<Tone.Sampler> {
 
 const klaenge = new Map<string, Promise<Tone.Sampler>>();
 
+/** Nachklang je Klang: gezupfte und geschlagene Instrumente klingen nach, wenn die Note endet */
+const NACHKLANG: Record<string, number> = {
+  harfe: 2.2,
+  glockenspiel: 2.5,
+  xylophon: 0.7,
+  roehrenglocken: 3.5,
+  pauken: 1.6,
+  'violine-pizz': 0.7,
+  'violoncello-pizz': 0.9,
+};
+
 /** Lädt die Samples eines Instruments beim ersten Gebrauch (Streicher, Holz, Blech) */
 export function ladeKlang(klang: string | undefined): Promise<Tone.Sampler> {
   if (!klang || !KLANG_SAMPLES[klang]) return initAudio();
@@ -59,7 +70,7 @@ export function ladeKlang(klang: string | undefined): Promise<Tone.Sampler> {
       const s = new Tone.Sampler({
         urls,
         baseUrl: `${import.meta.env.BASE_URL}samples/instrumente/${klang}/`,
-        release: 0.35,
+        release: NACHKLANG[klang] ?? 0.35,
         onload: () => resolve(s),
         onerror: (e) => {
           klaenge.delete(klang);
@@ -142,4 +153,65 @@ export async function playSequence(notes: string[], secondsEach = 0.7, klang?: s
   const piano = await ladeKlang(klang).catch(() => initAudio());
   const now = Tone.now() + 0.05;
   notes.forEach((n, i) => piano.triggerAttackRelease(n, secondsEach * 0.95, now + i * secondsEach, 0.7));
+}
+
+export interface KlangTon {
+  /** Tonname wie „C4“ oder „F#5“ (klingend) */
+  note: string;
+  /** Beginn und Dauer in Vierteln */
+  start: number;
+  dauer: number;
+  klang?: string;
+  velocity?: number;
+}
+
+/**
+ * Spielt Töne verschiedener Instrumente gleichzeitig oder nacheinander, z. B. einen
+ * instrumentierten Akkord oder eine kurze Phrase im Instrumentenatlas. Gibt die Dauer in Sekunden zurück.
+ */
+export async function spieleKlaenge(toene: KlangTon[], tempo = 90): Promise<number> {
+  await initAudio();
+  const namen = [...new Set(toene.map((t) => t.klang))];
+  const sampler = new Map<string | undefined, Tone.Sampler>();
+  await Promise.all(namen.map(async (k) => sampler.set(k, await ladeKlang(k).catch(() => initAudio()))));
+  const sek = 60 / tempo;
+  const jetzt = Tone.now() + 0.08;
+  let ende = 0;
+  for (const t of toene) {
+    sampler.get(t.klang)!.triggerAttackRelease(t.note, t.dauer * sek * 0.97, jetzt + t.start * sek, t.velocity ?? 0.7);
+    ende = Math.max(ende, (t.start + t.dauer) * sek);
+  }
+  return ende;
+}
+
+/** Alle laufenden Instrumentenklänge sofort beenden */
+export function stoppeKlaenge() {
+  for (const p of klaenge.values()) p.then((s) => s.releaseAll()).catch(() => {});
+  sampler?.releaseAll();
+  for (const p of schlag.values()) p.then((pl) => pl.stop()).catch(() => {});
+}
+
+const schlag = new Map<SchlagwerkKlang, Promise<Tone.Player>>();
+
+/** Ungestimmtes Schlagwerk (Becken, Große Trommel, Triangel …) einmal anschlagen */
+export async function spieleSchlag(name: SchlagwerkKlang): Promise<void> {
+  await Tone.start();
+  let p = schlag.get(name);
+  if (!p) {
+    p = new Promise<Tone.Player>((resolve, reject) => {
+      const pl = new Tone.Player({
+        url: `${import.meta.env.BASE_URL}samples/instrumente/schlagwerk/${name}.mp3`,
+        fadeOut: 0.3,
+        onload: () => resolve(pl),
+        onerror: (e) => {
+          schlag.delete(name);
+          reject(e);
+        },
+      }).toDestination();
+    });
+    schlag.set(name, p);
+  }
+  const pl = await p;
+  pl.stop();
+  pl.start();
 }

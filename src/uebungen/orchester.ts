@@ -23,6 +23,8 @@ const familieBegriff: Record<Instrument['familie'], string> = {
   blech: 'blechblaeser',
   saxophon: 'saxophon',
   tasten: 'klavier',
+  schlagwerk: 'schlagwerk',
+  harfe: 'harfe',
 };
 /** Lexikoneintrag zum Instrument: eigener Eintrag, sonst der der Familie */
 const begriffFuer = (i: Instrument) => (i.familie === 'saxophon' || i.familie === 'tasten' ? familieBegriff[i.familie] : i.id);
