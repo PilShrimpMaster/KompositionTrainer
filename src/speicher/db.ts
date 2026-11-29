@@ -11,6 +11,7 @@ import {
   type StueckVersion,
   type Werk,
 } from './backup';
+import { geloeschtLesen, geloeschtMerken, geloeschtSchreiben, geloeschtZusammenfuehren, lokalLesen, lokalSchreiben, lokalZusammenfuehren } from './lokal';
 
 /**
  * Lokale Datenbank im Browser (IndexedDB). Neue Felder oder Tabellen bekommen
@@ -107,6 +108,7 @@ export function alleStuecke(): Promise<Stueck[]> {
 }
 
 export function stueckLoeschen(id: string) {
+  geloeschtMerken(`stueck:${id}`);
   return db.stuecke.delete(id);
 }
 
@@ -117,7 +119,17 @@ export async function sicherungErstellen(): Promise<Sicherung> {
     db.ergebnisse.toArray(),
     db.werke.toArray(),
   ]);
-  return { format: 'kt-sicherung', version: 1, erstellt: Date.now(), stuecke, fortschritt, ergebnisse, werke };
+  return {
+    format: 'kt-sicherung',
+    version: 1,
+    erstellt: Date.now(),
+    stuecke,
+    fortschritt,
+    ergebnisse,
+    werke,
+    lokal: lokalLesen(),
+    geloescht: geloeschtLesen(),
+  };
 }
 
 /** Liest eine Sicherung ein und führt sie mit dem vorhandenen Stand zusammen. */
@@ -125,12 +137,21 @@ export async function sicherungEinlesen(data: unknown): Promise<{ stuecke: numbe
   const fremd = pruefeSicherung(data);
   const lokal = await sicherungErstellen();
   const merged = zusammenfuehren(lokal, fremd);
+  const geloescht = geloeschtZusammenfuehren(lokal.geloescht ?? {}, fremd.geloescht ?? {});
+  // Was nach dem Löschen nicht mehr geändert wurde, bleibt gelöscht
+  const weg = (art: string, x: { id: string; geaendert: number }) => (geloescht[`${art}:${x.id}`] ?? -1) >= x.geaendert;
+  const stuecke = merged.stuecke.filter((x) => !weg('stueck', x));
+  const werke = merged.werke.filter((x) => !weg('werk', x));
   await db.transaction('rw', [db.stuecke, db.fortschritt, db.ergebnisse, db.werke], async () => {
-    await db.werke.bulkPut(merged.werke);
-    await db.stuecke.bulkPut(merged.stuecke);
+    await db.werke.bulkPut(werke);
+    await db.stuecke.bulkPut(stuecke);
+    await db.stuecke.bulkDelete(merged.stuecke.filter((x) => weg('stueck', x)).map((x) => x.id));
+    await db.werke.bulkDelete(merged.werke.filter((x) => weg('werk', x)).map((x) => x.id));
     await db.fortschritt.bulkPut(merged.fortschritt);
     await db.ergebnisse.bulkPut(merged.ergebnisse);
   });
+  lokalSchreiben(lokalZusammenfuehren(lokal.lokal ?? {}, fremd.lokal ?? {}));
+  geloeschtSchreiben(geloescht);
   return { stuecke: fremd.stuecke.length, module: fremd.fortschritt.length };
 }
 
@@ -163,5 +184,6 @@ export async function werkAendern(id: string, aenderung: Partial<Pick<Werk, 'tit
 }
 
 export function werkLoeschen(id: string) {
+  geloeschtMerken(`werk:${id}`);
   return db.werke.delete(id);
 }

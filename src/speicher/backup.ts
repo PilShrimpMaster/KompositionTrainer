@@ -1,4 +1,5 @@
 import type { EditorDoc } from '../editor/rebar';
+import type { Geloescht, LokalerStand } from './lokal';
 
 export type ModulStatus = 'offen' | 'begonnen' | 'sicher' | 'uebersprungen';
 
@@ -56,6 +57,10 @@ export interface Sicherung {
   ergebnisse: Ergebnis[];
   /** Ältere Sicherungen haben noch keine Werke */
   werke?: Werk[];
+  /** Lernstand aus dem localStorage (Lektionen, Quiz, Beats …); fehlt in älteren Sicherungen */
+  lokal?: LokalerStand;
+  /** Gelöschte Stücke und Werke, damit sie beim Abgleich nicht zurückkommen */
+  geloescht?: Geloescht;
 }
 
 export function neueId(): string {

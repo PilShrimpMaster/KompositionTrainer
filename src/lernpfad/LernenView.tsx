@@ -9,6 +9,8 @@ import { LEKTIONEN, lektionFuer } from './lektionen';
 import { bestanden, quizErgebnisse } from './quiz';
 import { LektionView } from './LektionView';
 import { EinstufungView, letzteEinstufung } from './EinstufungView';
+import { SyncPanel } from '../speicher/SyncPanel';
+import { DATEN_GEAENDERT } from '../speicher/sync';
 import { allePlaene, faellige, schwaeche, tagesrunde, tagVon, type Plan } from '../uebungen/wiederholung';
 
 const anzahl = (n: number, eins: string, viele: string) => `${n} ${n === 1 ? eins : viele}`;
@@ -41,6 +43,10 @@ export function LernenView() {
   useEffect(() => {
     laden().catch(() => setMeldung('Der Fortschritt konnte nicht geladen werden.'));
     dauerhaftSpeichern().then(setDauerhaft);
+    // Stand von einem anderen Gerät übernommen: neu laden
+    const neu = () => laden().catch(() => {});
+    window.addEventListener(DATEN_GEAENDERT, neu);
+    return () => window.removeEventListener(DATEN_GEAENDERT, neu);
   }, []);
 
   async function exportieren() {
@@ -226,11 +232,13 @@ export function LernenView() {
       </p>
 
       <section className="sicherung">
-        <h2>Daten sichern</h2>
+        <h2>Daten sichern und abgleichen</h2>
+        <SyncPanel />
+        <h3>Sicherungsdatei</h3>
         <p>
-          Deine Stücke und dein Fortschritt liegen nur in diesem Browser. Mit einer Sicherungsdatei bringst du sie auf ein
-          anderes Gerät (z. B. vom iPad auf den PC) oder schützt sie vor Verlust. Beim Einlesen gewinnt jeweils der neuere
-          Stand.
+          Ohne Abgleich liegen deine Stücke und dein Fortschritt nur in diesem Browser. Mit einer Sicherungsdatei bringst du
+          sie von Hand auf ein anderes Gerät oder schützt sie vor Verlust. Beim Einlesen wird zusammengeführt: Neuere Stände
+          gewinnen, gelesene Lektionen und bestandene Quiz bleiben erhalten.
         </p>
         {dauerhaft === false && (
           <p className="notice">
